@@ -1,0 +1,386 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  /* Accent */
+  --color-accent: #1253ed;
+  --color-accent-hover: #03369d;
+  --color-accent-secondary: #c9a66b;
+
+  /* Backgrounds */
+  --color-bg-main: #f2f4f7;
+  --color-bg-card: #ffffff;
+  --color-bg-tags: #dfe9ff;
+
+  /* Text */
+  --color-text-main: #131415;
+  --color-text-secondary: #5c6470;
+
+  /* Borders */
+  --color-border: #e2e5ea;
+}
+
+/* Тёмная тема */
+[data-theme="dark"] {
+  --color-accent: #4c7eff;
+  --color-accent-hover: #6b95ff;
+  --color-accent-secondary: #e0c08a;
+
+  --color-bg-main: #0f1115;
+  --color-bg-card: #181b21;
+  --color-bg-tags: #1e2a45;
+
+  --color-text-main: #f2f4f7;
+  --color-text-secondary: #9aa3b2;
+
+  --color-border: #2a2f3a;
+}
+
+/* Fonts BEGIN */
+@font-face {
+  font-family: "Inter";
+  src:
+    url("/fonts/Inter-Regular.woff2") format("woff2"),
+    url("/fonts/Inter-Regular.woff") format("woff");
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: "Inter";
+  src:
+    url("/fonts/Inter-Medium.woff2") format("woff2"),
+    url("/fonts/Inter-Medium.woff") format("woff");
+  font-weight: 500;
+}
+
+@font-face {
+  font-family: "Inter";
+  src:
+    url("/fonts/Inter-SemiBold.woff2") format("woff2"),
+    url("/fonts/Inter-SemiBold.woff") format("woff");
+  font-weight: 600;
+}
+
+@font-face {
+  font-family: "Inter";
+  src:
+    url("/fonts/Inter-Bold.woff2") format("woff2"),
+    url("/fonts/Inter-Bold.woff") format("woff");
+  font-weight: 700;
+}
+
+@font-face {
+  font-family: "Inter";
+  src:
+    url("/fonts/Inter-ExtraBold.woff2") format("woff2"),
+    url("/fonts/Inter-ExtraBold.woff") format("woff");
+  font-weight: 800;
+}
+
+@font-face {
+  font-family: "Manrope";
+  src:
+    url("/fonts/Manrope-ExtraLight.woff2") format("woff2"),
+    url("/fonts/Manrope-ExtraLight.woff") format("woff");
+  font-weight: 200;
+}
+
+@font-face {
+  font-family: "Manrope";
+  src:
+    url("/fonts/Manrope-Light.woff2") format("woff2"),
+    url("/fonts/Manrope-Light.woff") format("woff");
+  font-weight: 300;
+}
+
+@font-face {
+  font-family: "Manrope";
+  src:
+    url("/fonts/Manrope-Regular.woff2") format("woff2"),
+    url("/fonts/Manrope-Regular.woff") format("woff");
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: "Manrope";
+  src:
+    url("/fonts/Manrope-Medium.woff2") format("woff2"),
+    url("/fonts/Manrope-Medium.woff") format("woff");
+  font-weight: 500;
+}
+
+@font-face {
+  font-family: "Manrope";
+  src:
+    url("/fonts/Manrope-SemiBold.woff2") format("woff2"),
+    url("/fonts/Manrope-SemiBold.woff") format("woff");
+  font-weight: 600;
+}
+
+@font-face {
+  font-family: "Manrope";
+  src:
+    url("/fonts/Manrope-Bold.woff2") format("woff2"),
+    url("/fonts/Manrope-Bold.woff") format("woff");
+  font-weight: 700;
+}
+
+@font-face {
+  font-family: "Manrope";
+  src:
+    url("/fonts/Manrope-ExtraBold.woff2") format("woff2"),
+    url("/fonts/Manrope-ExtraBold.woff") format("woff");
+  font-weight: 800;
+}
+/* Fonts END */
+
+/* Base Style BEGIN */
+body {
+  font-family: "Inter";
+  background-color: var(--color-bg-main);
+  color: var(--color-text-main);
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.wrapper {
+  max-width: 1380px;
+  padding: 0 30px;
+  margin: 0 auto;
+}
+
+ul {
+  list-style: none;
+}
+
+a {
+  text-decoration: none;
+}
+
+button {
+  font-family: "Inter";
+  border: none;
+  background: none;
+  outline: none;
+  cursor: pointer;
+}
+
+input,
+textarea {
+  font-family: "Inter";
+  background: none;
+  border: none;
+  outline: none;
+}
+
+/* Кнопки */
+.button {
+  padding: 12px 20px;
+  font-size: 14px;
+  line-height: 17px;
+  font-weight: 400;
+  color: #ffffff;
+  border-radius: 50px;
+  transition: 0.2s;
+}
+
+.button svg,
+.button path {
+  transition: 0.2s;
+}
+
+.button--primary {
+  background-color: var(--color-accent);
+}
+
+.button--primary:hover {
+  background-color: var(--color-accent-hover);
+}
+
+.button--switcher {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 41px;
+  height: 41px;
+  padding: 0;
+  background-color: var(--color-bg-tags);
+}
+
+.button--switcher:hover {
+  background-color: var(--color-accent-hover);
+}
+
+.button--switcher:hover svg path {
+  fill: #ffffff;
+}
+
+/* Переключатель версии для слабовидящих */
+.visual-toggle-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  line-height: 15px;
+  color: var(--color-text-main);
+}
+
+/* Переключатель языка сайта */
+.lang-switcher-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 5px;
+  background-color: var(--color-bg-main);
+  font-size: 12px;
+  line-height: 15px;
+  color: var(--color-text-main);
+}
+
+.lang-switcher-btn__group {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+/* Основной логотип на сайте */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+}
+
+.logo__img {
+  width: 100%;
+  height: 100%;
+  max-width: 50px;
+  max-height: 50px;
+}
+
+.logo__title {
+  font-family: "Manrope";
+  font-size: 24px;
+  line-height: 33px;
+  font-weight: 600;
+  color: var(--color-text-main);
+}
+
+/* Поисковая строка */
+.search-input {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 320px;
+  padding: 12px 20px;
+  border-radius: 50px;
+  background-color: var(--color-bg-main);
+  border: 1px solid transparent;
+  transition: .2s;
+}
+
+.search-input input {
+  width: 100%;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 17px;
+  color: var(--color-text-main);
+}
+
+.search-input input::placeholder {
+  color: var(--color-text-secondary);
+}
+
+.search-input:focus-within {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 10px 2px var(--color-bg-tags);
+  background-color: var(--color-bg-card);
+}
+/* Base Style END */
+
+/* Header BEGIN */
+.header {
+  display: flex;
+  flex-direction: column;
+  border-bottom: 1px solid var(--color-border);
+  background-color: #ffffff;
+}
+
+.header__top {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.header__top .wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.header__top-list {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.header__top-item a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50px;
+  transition: 0.2s;
+}
+
+.header__top-item a:hover {
+  background-color: var(--color-bg-main);
+}
+
+.header__top-btns {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.header__bottom {
+  padding: 15px 0;
+}
+
+.header__bottom .wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+}
+
+.header__bottom-nav {
+  display: flex;
+  align-items: center;
+  gap: 45px;
+}
+
+.header__bottom-list {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.header__bottom-list a {
+  font-size: 14px;
+  line-height: 17px;
+  color: var(--color-text-main);
+  text-decoration: none;
+}
+
+.header__bottom-block {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+/* Header END */
