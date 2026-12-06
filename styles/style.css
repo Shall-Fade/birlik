@@ -460,16 +460,19 @@ textarea {
 }
 
 .header__mobile {
-  display: none;
+  /* display: none; */
   width: 100%;
 }
 
 .header__mobile--open {
-  display: block;
+  /* display: block; */
 }
 
-.header__mobile--open::before {
-  content: "";
+.header__mobile--open .header__mobile-block {
+  transform: translateX(0);
+}
+
+.header__mobile::before {
   position: fixed;
   top: 0;
   bottom: 0;
@@ -478,11 +481,20 @@ textarea {
   z-index: 100;
   width: 100%;
   height: 100%;
-  background-color: var(--color-text-main);
+  background-color: #000000;
+  overflow: hidden;
+  opacity: 0;
+
+  transition: opacity .35s ease, visibility .35s ease;
+}
+
+.header__mobile--open::before {
+  content: "";
+  overflow: visible;
   opacity: 25%;
 }
 
-.header-mobile-block {
+.header__mobile-block {
   position: fixed;
   top: 0;
   right: 0;
@@ -498,6 +510,9 @@ textarea {
   padding: 24px 20px;
   background-color: var(--color-bg-card);
   border-left: 1px solid var(--color-border);
+
+  transform: translateX(100%);
+  transition: transform .4s cubic-bezier(.4,0,.2,1);
 }
 
 .header__mobile-top {
@@ -626,3 +641,7 @@ textarea {
   right: 20px;
 }
 /* Header END */
+
+/* Hero Section BEGIN */
+
+/* Hero Section END */
