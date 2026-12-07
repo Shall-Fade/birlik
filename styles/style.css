@@ -192,6 +192,31 @@ textarea {
   outline: none;
 }
 
+/* Заголовки / текст */
+.h2-title {
+  font-family: "Manrope";
+  font-size: 24px;
+  line-height: 33px;
+  font-weight: 600;
+  color: var(--color-text-main);
+}
+
+.h3-title {
+  font-family: "Manrope";
+  font-size: 20px;
+  line-height: 27px;
+  font-weight: 600;
+  color: var(--color-text-main);
+}
+
+.p-text {
+  font-family: "Inter";
+  font-size: 14px;
+  line-height: 19px;
+  font-weight: 400;
+  color: var(--color-text-secondary);
+}
+
 /* Кнопки */
 .button {
   display: flex;
@@ -217,6 +242,18 @@ textarea {
 
 .button--primary:hover {
   gap: 8px;
+  background-color: var(--color-accent-hover);
+}
+
+.button--outline {
+  color: var(--color-text-main);
+  border: 1px solid var(--color-accent);
+}
+
+.button--outline:hover {
+  gap: 8px;
+  color: #ffffff;
+  border: 1px solid var(--color-accent-hover);
   background-color: var(--color-accent-hover);
 }
 
@@ -677,7 +714,7 @@ textarea {
   height: 100%;
   /* min-height: calc(100vh - 120px); */
   min-height: 620px;
-  max-height: 620px; 
+  max-height: 620px;
 }
 
 .hero-slider::after {
@@ -771,3 +808,93 @@ textarea {
   background-color: var(--color-accent-secondary);
 }
 /* Hero Section END */
+
+/* About Section BEGIN */
+.about {
+  margin-bottom: 45px;
+}
+
+.about__block {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 20px;
+}
+
+.about__left {
+  grid-column: span 8;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+  background-color: var(--color-bg-card);
+  padding: 45px;
+  border-radius: 24px;
+}
+
+.about__left-title {
+  margin-bottom: 12px;
+}
+
+.about__left-desc {
+  max-width: 625px;
+  width: 100%;
+  margin-bottom: 24px;
+}
+
+.about__left-btns {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.about__right {
+  grid-column: span 4;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  background-color: var(--color-bg-card);
+  padding: 24px;
+  border-radius: 24px;
+}
+
+.about__right-img {
+  object-fit: cover;
+  width: 100%;
+  max-height: 140px;
+  border-radius: 12px;
+  margin-bottom: 12px;
+}
+
+.about__right-title {
+  margin-bottom: 12px;
+}
+
+.about__right-desc {
+  margin-bottom: 12px;
+}
+
+.about__right-list {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.about__right-item {
+  font-size: 12px;
+  line-height: 15px;
+  padding: 4px 10px;
+  border-radius: 50px;
+  color: var(--color-accent);
+  background-color: var(--color-bg-tags);
+}
+
+.about__right-btns {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+/* About Section END */
