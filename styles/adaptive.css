@@ -6,6 +6,10 @@
   }
 
   /* Заголовки / текст */
+  .title-block__info {
+    max-width: 360px;
+  }
+
   .h2-title {
     font-size: 20px;
     line-height: 27px;
@@ -67,6 +71,10 @@
   /* Hero END */
 
   /* About BEGIN */
+  .about {
+    margin-bottom: 32px;
+  }
+
   .about__block {
     gap: 15px;
   }
@@ -81,6 +89,37 @@
     border-radius: 12px;
   }
   /* About END */
+
+  /* Catalog BEGIN */
+  .catalog {
+    margin-bottom: 32px;
+    padding: 32px 0;
+  }
+
+  .catalog__cards {
+    gap: 15px;
+  }
+
+  .catalog__item {
+    grid-column: span 6;
+    padding: 16px;
+    border-radius: 12px;
+  }
+
+  .catalog__desc {
+    max-width: 260px;
+  }
+
+  .catalog__item:nth-child(1) {
+    padding: 24px;
+    border-radius: 12px;
+  }
+
+  .catalog__item:nth-child(1) .catalog__title {
+    font-size: 20px;
+    line-height: 27px;
+  }
+  /* Catalog END */
 }
 /* Tablet END */
 
@@ -123,14 +162,20 @@
 
   .button {
     padding: 10px 15px;
-    font-size: 12px;
-    line-height: 15px;
+    /* font-size: 12px;
+    line-height: 15px; */
   }
 
   .button--switcher {
     min-width: 36px;
     min-height: 36px;
     padding: 0;
+  }
+
+  .button--link {
+    padding: 0;
+    font-size: 14px;
+    line-height: 17px;
   }
   /* Base Style END */
 
@@ -211,6 +256,42 @@
     padding: 16px;
   }
   /* About END */
+
+  /* Catalog BEGIN */
+  .catalog {
+    margin-bottom: 24px;
+    padding: 24px 0;
+  }
+  
+  .catalog__cards {
+    gap: 10px;
+  }
+  
+  .catalog__item {
+    grid-column: span 12;
+    gap: 16px;
+  }
+  
+  .catalog__item:nth-child(1), .catalog__item:nth-child(2) {
+    grid-column: span 12;
+    padding: 16px;
+    border-radius: 12px;
+  }
+
+  .catalog__item:nth-child(1) .catalog__title {
+    font-size: 18px;
+    line-height: 25px;
+  }
+
+  .catalog__item:nth-child(1) .catalog__desc {
+    margin-bottom: 16px;
+  }
+  
+  .catalog__item:nth-child(1) .catalog__list li {
+    font-size: 12px;
+    line-height: 15px;
+  }
+  /* Catalog END */
 }
 /* Mobile END */
 
