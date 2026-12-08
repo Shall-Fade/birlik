@@ -33,3 +33,25 @@ $(document).keyup(function (e) {
     $(".header__mobile").removeClass("header__mobile--open");
   }
 });
+
+// Открытие списка языков
+$(document).ready(function() {
+  $(".lang-switcher__btn").click(function() {
+    $('.lang-switcher__list').fadeIn(300);
+  })
+})
+
+// Нажатие по области вне блока
+$(document).mouseup(function (e) {
+  let container = $(".lang-switcher__list");
+  if (!container.is(e.target) && container.has(e.target).length === 0) {
+    container.fadeOut(300);
+  }
+});
+
+// Нажатие на esc
+$(document).keyup(function (e) {
+  if (e.keyCode === 27) {
+    $(".lang-switcher__list").fadeOut(300);
+  }
+});
