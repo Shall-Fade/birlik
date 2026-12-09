@@ -62,3 +62,30 @@ const peopleSlider = new Swiper(".people-slider", {
     },
   },
 });
+
+const librarySlider = new Swiper(".library-slider", {
+  slidesPerView: 2,
+  spaceBetween: 10,
+  loop: true,
+  navigation: {
+    nextEl: ".slider-btn-next",
+    prevEl: ".slider-btn-prev",
+  },
+  pagination: {
+    el: ".slider-pagination", // Целевой элемент
+    type: "bullets", // Тип пагинации: 'bullets', 'progressbar' или 'fraction'
+    clickable: true, // Позволяют переходить по точкам
+  },
+  breakpoints: {
+    620: {
+      // Мобильная точка
+      slidesPerView: 4,
+      spaceBetween: 15,
+    },
+    990: {
+      // Планшетная точка
+      slidesPerView: 6,
+      spaceBetween: 20,
+    },
+  },
+});

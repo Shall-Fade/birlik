@@ -35,23 +35,40 @@ $(document).keyup(function (e) {
 });
 
 // Открытие списка языков
-$(document).ready(function() {
-  $(".lang-switcher__btn").click(function() {
-    $('.lang-switcher__list').fadeIn(300);
-  })
-})
+// Нажатие на кнопку
+$(document).ready(function () {
+  $(".lang-switcher__btn").click(function () {
+    $(".lang-switcher__list").stop(true, true).fadeToggle(300);
+  });
+});
 
 // Нажатие по области вне блока
 $(document).mouseup(function (e) {
   let container = $(".lang-switcher__list");
-  if (!container.is(e.target) && container.has(e.target).length === 0) {
-    container.fadeOut(300);
+  if (!container.is(e.target) && container.has(e.target).length === 0 && !$(".lang-switcher__btn").is(e.target) &&
+      $(".lang-switcher__btn").has(e.target).length === 0) {
+    container.stop(true, true).fadeOut(300);
   }
 });
 
 // Нажатие на esc
 $(document).keyup(function (e) {
   if (e.keyCode === 27) {
-    $(".lang-switcher__list").fadeOut(300);
+    $(".lang-switcher__list").stop(true, true).fadeOut(300);
   }
+});
+
+// Открытие меню в хедере
+// Наведение на пункт меню
+$(function () {
+  $(".header__bottom-item:has(.header__bottom-dropdown)").hover(
+    function () {
+      $(this).addClass("header__bottom-item--opened")
+             .children(".header__bottom-dropdown").stop(true, true).slideDown(200);
+    },
+    function () {
+      $(this).removeClass("header__bottom-item--opened")
+             .children(".header__bottom-dropdown").stop(true, true).slideUp(200);
+    }
+  );
 });
