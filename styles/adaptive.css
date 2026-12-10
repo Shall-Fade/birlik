@@ -14,6 +14,10 @@
     max-width: 360px;
   }
 
+  .page-title {
+    margin: 24px 0;
+  }
+
   /* Слайдер */
   .slider-btn-prev,
   .slider-btn-next {
@@ -205,6 +209,25 @@
     line-height: 25px;
   }
 
+  .page-breadcrumbs__link {
+    font-size: 12px;
+    line-height: 15px;
+  }
+
+  .page-title__group {
+    gap: 8px;
+  }
+
+  .page-title__title {
+    font-size: 24px;
+    line-height: 22px;
+  }
+
+  .tapbar__link svg {
+    width: 20px;
+    height: 20px;
+  }
+
   /* Кнопки */
   .button {
     padding: 10px 15px;
@@ -367,14 +390,6 @@
 /* Mobile END */
 
 @media screen and (max-width: 425px) {
-  
-  /* Base Style BEGIN */
-  .tapbar__link svg {
-    width: 20px;
-    height: 20px;
-  }
-  /* Base Style END */
-
   /* Hero BEGIN */
   .hero__info {
     padding: 12px;
