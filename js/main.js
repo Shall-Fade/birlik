@@ -45,8 +45,12 @@ $(document).ready(function () {
 // Нажатие по области вне блока
 $(document).mouseup(function (e) {
   let container = $(".lang-switcher__list");
-  if (!container.is(e.target) && container.has(e.target).length === 0 && !$(".lang-switcher__btn").is(e.target) &&
-      $(".lang-switcher__btn").has(e.target).length === 0) {
+  if (
+    !container.is(e.target) &&
+    container.has(e.target).length === 0 &&
+    !$(".lang-switcher__btn").is(e.target) &&
+    $(".lang-switcher__btn").has(e.target).length === 0
+  ) {
     container.stop(true, true).fadeOut(300);
   }
 });
@@ -63,12 +67,38 @@ $(document).keyup(function (e) {
 $(function () {
   $(".header__bottom-item:has(.header__bottom-dropdown)").hover(
     function () {
-      $(this).addClass("header__bottom-item--opened")
-             .children(".header__bottom-dropdown").stop(true, true).slideDown(200);
+      $(this)
+        .addClass("header__bottom-item--opened")
+        .children(".header__bottom-dropdown")
+        .stop(true, true)
+        .slideDown(200);
     },
     function () {
-      $(this).removeClass("header__bottom-item--opened")
-             .children(".header__bottom-dropdown").stop(true, true).slideUp(200);
-    }
+      $(this)
+        .removeClass("header__bottom-item--opened")
+        .children(".header__bottom-dropdown")
+        .stop(true, true)
+        .slideUp(200);
+    },
   );
+});
+
+// Открытие меню в мобильном меню
+// Нажатие на пункт меню
+$(document).ready(function () {
+  $(".header__mobile-item:has(.header__mobile-dropdown)").click(function () {
+    if (!$(this).hasClass("header__mobile-item--opened")) {
+      $(this)
+        .addClass("header__mobile-item--opened")
+        .children(".header__mobile-dropdown")
+        .stop(true, true)
+        .slideDown(200);
+    } else {
+      $(this)
+        .removeClass("header__mobile-item--opened")
+        .children(".header__mobile-dropdown")
+        .stop(true, true)
+        .slideUp(200);
+    }
+  });
 });

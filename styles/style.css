@@ -172,6 +172,10 @@ body {
   margin: 0 auto;
 }
 
+.section-offset {
+  margin-bottom: 64px;
+}
+
 ul {
   list-style: none;
 }
@@ -576,6 +580,38 @@ textarea {
   width: 32px;
   background-color: var(--color-accent);
 }
+
+/* Тапбар */
+.tapbar {
+  display: none;
+  position: sticky;
+  bottom: 0;
+  z-index: 100;
+  width: 100%;
+  background-color: var(--color-bg-card);
+  padding: 8px 0;
+  border-top: 1px solid var(--color-border);
+}
+
+.tapbar__list {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  gap: 12px;
+}
+
+.tapbar__link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  font-family: "Manrope";
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  color: var(--color-text-main);
+  transition: 0.2s;
+}
 /* Base Style END */
 
 /* Animation BEGIN */
@@ -594,8 +630,14 @@ textarea {
 
 /* Слайд + плавное появление */
 @keyframes dropdownFade {
-  from { opacity: 0; transform: translateY(-4px); }
-  to   { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 /* Animation END */
 
@@ -675,7 +717,7 @@ textarea {
   line-height: 17px;
   color: var(--color-text-main);
   white-space: nowrap;
-  transition: .2s;
+  transition: 0.2s;
 }
 
 .header__bottom-link:hover {
@@ -688,7 +730,7 @@ textarea {
 
 .header__bottom-link svg path {
   fill: var(--color-text-main);
-  transition: .2s;
+  transition: 0.2s;
 }
 
 .header__bottom-item {
@@ -701,7 +743,7 @@ textarea {
 
 .header__bottom-item--opened .header__bottom-link svg {
   transform: rotate(180deg);
-  transition: .2s;
+  transition: 0.2s;
 }
 
 .header__bottom-item--opened .header__bottom-dropdown {
@@ -728,10 +770,10 @@ textarea {
 .header__bottom-dropdown::before {
   content: "";
   position: absolute;
-  top: -32px;
+  top: -34px;
   left: 0;
   right: 0;
-  height: 32px;
+  height: 34px;
 }
 
 .header__bottom-dropdown a {
@@ -830,7 +872,7 @@ textarea {
   gap: 5px;
 }
 
-.header__mobile-list a {
+.header__mobile-link {
   font-family: "Manrope";
   font-weight: 600;
   font-size: 16px;
@@ -846,18 +888,45 @@ textarea {
   transition: 0.2s;
 }
 
-.header__mobile-list a:hover {
+.header__mobile-link svg path {
+  fill: var(--color-text-main);
+  transition: 0.2s;
+}
+
+.header__mobile-link:hover {
+  color: var(--color-accent);
   background-color: var(--color-bg-tags);
 }
 
-.header__mobile-item ul {
+.header__mobile-link:hover svg path {
+  fill: var(--color-accent);
+}
+
+.header__mobile-dropdown {
+  display: none;
   border-left: 1px solid var(--color-border);
   padding-left: 3px;
   margin: 8px 0;
 }
 
-.header__mobile-item ul a {
+.header__mobile-dropdown a {
+  font-family: "Manrope";
   font-weight: 500;
+  font-size: 16px;
+  line-height: 22px;
+  color: var(--color-text-secondary);
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  transition: 0.2s;
+}
+
+.header__mobile-dropdown a:hover {
+  background-color: var(--color-bg-tags);
 }
 
 .header__mobile-bottom {
@@ -948,7 +1017,7 @@ textarea {
 /* Hero Section BEGIN */
 
 .hero {
-  margin: 24px 0;
+  margin: 32px 0;
 }
 
 .hero__block {
@@ -1057,10 +1126,6 @@ textarea {
 /* Hero Section END */
 
 /* About Section BEGIN */
-.about {
-  margin-bottom: 45px;
-}
-
 .about__block {
   display: grid;
   grid-template-columns: repeat(12, 1fr);
@@ -1178,8 +1243,7 @@ textarea {
 
 /* Catalog Section BEGIN */
 .catalog {
-  margin-bottom: 45px;
-  padding: 45px 0;
+  padding: 64px 0;
   background-color: var(--color-bg-card);
 }
 
@@ -1313,10 +1377,6 @@ textarea {
 /* Catalog Section END */
 
 /* News Section BEGIN */
-.news-section {
-  margin-bottom: 45px;
-}
-
 .news-slider {
   position: relative;
 }
@@ -1402,10 +1462,6 @@ textarea {
 /* News Section END */
 
 /* CTA Section BEGIN */
-.cta-section {
-  margin-bottom: 45px;
-}
-
 .cta__block {
   display: flex;
   align-items: flex-end;
@@ -1452,10 +1508,6 @@ textarea {
 /* CTA Section END */
 
 /* People Section BEGIN */
-.people-section {
-  margin-bottom: 45px;
-}
-
 .people-card {
   position: relative;
   display: flex;
@@ -1501,10 +1553,6 @@ textarea {
 /* People Section END */
 
 /* Library Section BEGIN */
-.library-section {
-  margin-bottom: 45px;
-}
-
 .book-card {
   position: relative;
   display: flex;

@@ -5,6 +5,10 @@
     padding: 0 20px;
   }
 
+  .section-offset {
+    margin-bottom: 48px;
+  }
+
   /* Заголовки / текст */
   .title-block__info {
     max-width: 360px;
@@ -14,6 +18,11 @@
   .slider-btn-prev,
   .slider-btn-next {
     display: none;
+  }
+
+  /* Тапбар */
+  .tapbar {
+    display: block;
   }
   /* Base Style END */
 
@@ -67,10 +76,6 @@
   /* Hero END */
 
   /* About BEGIN */
-  .about {
-    margin-bottom: 32px;
-  }
-
   .about__block {
     gap: 15px;
   }
@@ -88,8 +93,7 @@
 
   /* Catalog BEGIN */
   .catalog {
-    margin-bottom: 32px;
-    padding: 32px 0;
+    padding: 48px 0;
   }
 
   .catalog__cards {
@@ -118,10 +122,6 @@
   /* Catalog END */
 
   /* News Section BEGIN */
-  .news-section {
-    margin-bottom: 32px;
-  }
-
   .news-card {
     border-radius: 12px;
   }
@@ -136,10 +136,6 @@
   /* News Section END */
 
   /* CTA Section BEGIN */
-  .cta-section {
-    margin-bottom: 32px;
-  }
-
   .cta__block {
     min-height: 100%;
     padding: 32px;
@@ -153,12 +149,6 @@
       url("../images/cta-bg.png");
   }
   /* CTA Section END */
-
-  /* People Section BEGIN */
-  .people-section {
-    margin-bottom: 32px;
-  }
-  /* People Section END */
 }
 /* Tablet END */
 
@@ -172,10 +162,6 @@
   /* Hero END */
 
   /* About BEGIN */
-  .about {
-    margin-bottom: 32px;
-  }
-
   .about__left,
   .about__right {
     grid-column: span 12;
@@ -194,12 +180,21 @@
     padding: 0 15px;
   }
 
+  .section-offset {
+    margin-bottom: 32px;
+  }
+
   .logo__title {
     font-size: 20px;
     line-height: 27px;
   }
 
   /* Заголовки / текст */
+  .title-block .p-text {
+    font-size: 12px;
+    line-height: 15px;
+  }
+
   .h2-title {
     font-size: 20px;
     line-height: 27px;
@@ -229,9 +224,15 @@
     line-height: 17px;
   }
 
+  .button--secondary {
+    font-size: 12px;
+    line-height: 15px;
+    padding: 8px 12px;
+  }
+
   /* Слайдер */
   .slider-pagination {
-    margin-top: 12px;
+    margin-top: 24px;
   }
   /* Base Style END */
 
@@ -245,10 +246,10 @@
     padding: 16px 15px;
   }
 
-  .header__mobile-list a {
+  /* .header__mobile-list a {
     font-size: 14px;
     line-height: 17px;
-  }
+  } */
 
   .header__mobile-close {
     top: 16px;
@@ -316,8 +317,7 @@
 
   /* Catalog BEGIN */
   .catalog {
-    margin-bottom: 24px;
-    padding: 24px 0;
+    padding: 32px 0;
   }
 
   .catalog__cards {
@@ -326,7 +326,7 @@
 
   .catalog__item {
     grid-column: span 12;
-    gap: 16px;
+    gap: 24px;
   }
 
   .catalog__item:nth-child(1),
@@ -345,23 +345,12 @@
     margin-bottom: 16px;
   }
 
-  .catalog__item:nth-child(1) .catalog__list li {
-    font-size: 12px;
-    line-height: 15px;
+  .catalog__item:nth-child(1) {
+    gap: 32px;
   }
   /* Catalog END */
 
-  /* News Section BEGIN */
-  .news-section {
-    margin-bottom: 24px;
-  }
-  /* News Section END */
-
   /* CTA Section BEGIN */
-  .cta-section {
-    margin-bottom: 24px;
-  }
-
   .cta__block {
     padding: 16px;
   }
@@ -374,16 +363,18 @@
     gap: 8px;
   }
   /* CTA Section END */
-
-  /* People Section BEGIN */
-  .people-section {
-    margin-bottom: 24px;
-  }
-  /* People Section END */
 }
 /* Mobile END */
 
 @media screen and (max-width: 425px) {
+  
+  /* Base Style BEGIN */
+  .tapbar__link svg {
+    width: 20px;
+    height: 20px;
+  }
+  /* Base Style END */
+
   /* Hero BEGIN */
   .hero__info {
     padding: 12px;
