@@ -102,3 +102,63 @@ $(document).ready(function () {
     }
   });
 });
+
+// Открытие/закрытие мобильных фильтров
+// Нажатие на кнопку
+$(document).ready(function () {
+  $(".mob-filter__btn").click(function () {
+    $(".mob-filter__form").slideDown(300);
+  });
+});
+
+// Нажатие на крестик
+$(document).ready(function () {
+  $(".mob-filter__btn-close").click(function () {
+    $(".mob-filter__form").slideUp(300);
+  });
+});
+
+// Нажатие по области вне блока
+$(document).mouseup(function (e) {
+  let container = $(".mob-filter__form");
+  if (!container.is(e.target) && container.has(e.target).length === 0) {
+    $(".mob-filter__form").slideUp(300);
+  }
+});
+
+// Нажатие на esc
+$(document).keyup(function (e) {
+  if (e.keyCode === 27) {
+    $(".mob-filter__form").slideUp(300);
+  }
+});
+
+// Открытие/закрытие мобильной сортировки
+// Нажатие на кнопку
+$(document).ready(function () {
+  $(".mob-sort__btn").click(function () {
+    $(".mob-sort__block").slideDown(300);
+  });
+});
+
+// Нажатие на крестик
+$(document).ready(function () {
+  $(".mob-sort__btn-close").click(function () {
+    $(".mob-sort__block").slideUp(300);
+  });
+});
+
+// Нажатие по области вне блока
+$(document).mouseup(function (e) {
+  let container = $(".mob-sort__block");
+  if (!container.is(e.target) && container.has(e.target).length === 0) {
+    $(".mob-sort__block").slideUp(300);
+  }
+});
+
+// Нажатие на esc
+$(document).keyup(function (e) {
+  if (e.keyCode === 27) {
+    $(".mob-sort__block").slideUp(300);
+  }
+});

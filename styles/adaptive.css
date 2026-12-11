@@ -153,6 +153,30 @@
       url("../images/cta-bg.png");
   }
   /* CTA Section END */
+
+  /* Output BEGIN */
+  .filter {
+    display: none;
+  }
+
+  .output-list {
+    grid-template-columns: repeat(8, 1fr);
+    gap: 15px;
+  }
+
+  .output-block {
+    grid-column: span 12;
+    gap: 42px;
+  }
+
+  .output-book__card-desc {
+    margin-bottom: 12px;
+  }
+
+  .mob-filter {
+    display: block;
+  }
+  /* Output END */
 }
 /* Tablet END */
 
@@ -386,6 +410,29 @@
     gap: 8px;
   }
   /* CTA Section END */
+
+  /* Output BEGIN */
+  .output-block {
+    gap: 32px;
+  }
+  
+  .output-list {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px 10px;
+  }
+
+  .sort-block {
+    gap: 8px;
+  }
+
+  .mob-sort__btns {
+    display: flex;
+  }
+
+  .sort__btns {
+    display: none;
+  }
+  /* Output END */
 }
 /* Mobile END */
 
